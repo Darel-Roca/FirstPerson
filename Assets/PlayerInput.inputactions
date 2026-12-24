@@ -16,7 +16,7 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "AccionPrimaria",
+                    "name": "Accion",
                     "type": "Button",
                     "id": "a15eefa4-342c-4e06-9a11-389a3e9046b4",
                     "expectedControlType": "",
@@ -25,9 +25,18 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "AccionSecundaria",
+                    "name": "Lanzar",
                     "type": "Button",
                     "id": "80c9f6f1-68ac-4b63-b566-0b353771b9ff",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Interactuar",
+                    "type": "Button",
+                    "id": "f27e5d34-799d-4f38-b421-58fa733cb708",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -106,7 +115,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AccionPrimaria",
+                    "action": "Accion",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -117,7 +126,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AccionSecundaria",
+                    "action": "Lanzar",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e31f8933-c3f4-4ff5-a89a-37ca26944047",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interactuar",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

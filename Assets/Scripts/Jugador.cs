@@ -1,3 +1,4 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,7 +15,8 @@ public class Jugador : MonoBehaviour
     [SerializeField] private LayerMask _capaSuelo;
     [SerializeField] private Transform _mano;
     [SerializeField] private LayerMask _capaObjeto;
-    [SerializeField] private float RangoMano = 2;
+    [SerializeField] private float _rangoMano = 2;
+    [SerializeField] private float _fuerzaLanzamiento = 6;
     void Awake()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -25,13 +27,17 @@ public class Jugador : MonoBehaviour
     private void OnEnable()
     {
         _controles.Principal.Enable();
-        _controles.Principal.AccionSecundaria.performed += PillarCosa;
+        _controles.Principal.Interactuar.performed += PillarCosa;
+        _controles.Principal.Lanzar.performed += LanzarCosa;
+        _controles.Principal.Accion.performed += UsarCosa;
     }
 
     private void OnDisable()
     {
         _controles.Principal.Disable();
-        _controles.Principal.AccionSecundaria.performed -= PillarCosa;
+        _controles.Principal.Interactuar.performed -= PillarCosa;
+        _controles.Principal.Lanzar.performed -= LanzarCosa;
+        _controles.Principal.Accion.performed -= UsarCosa;
     }
 
     private void Start()
@@ -69,12 +75,12 @@ public class Jugador : MonoBehaviour
 
     void MantenerObjeto()
     {
-        for (int i = 0; i < _mano.childCount; i++)
+        if (_mano.childCount > 0)
         {
-            Transform hijo = _mano.GetChild(i);
-            hijo.localPosition = Vector3.zero;
-            hijo.localRotation = Quaternion.identity;
-            if (hijo.TryGetComponent<Rigidbody>(out Rigidbody rb))
+            Transform objeto = _mano.GetChild(0);
+            objeto.localPosition = Vector3.zero;
+            objeto.localRotation = Quaternion.identity;
+            if (objeto.TryGetComponent<Rigidbody>(out Rigidbody rb))
             {
                 rb.linearVelocity = Vector3.zero;
                 rb.angularVelocity = Vector3.zero;
@@ -86,13 +92,47 @@ public class Jugador : MonoBehaviour
     {
         if (_mano.childCount == 0)
         {
-            if (Physics.Raycast(_camara.position, _camara.forward, out RaycastHit hit, Mathf.Infinity, _capaObjeto))
+            if (Physics.Raycast(_camara.position, _camara.forward, out RaycastHit hit, _rangoMano, _capaObjeto))
             {
                 hit.rigidbody.transform.SetParent(_mano);
+                if (hit.transform.TryGetComponent<IObjeto>(out IObjeto iobj))
+                {
+                    iobj.Recoger();
+                }
             }
         } else
         {
             _mano.GetChild(0).SetParent(transform.parent);
+        }
+    }
+
+    void LanzarCosa(InputAction.CallbackContext context)
+    {
+        if (_mano.childCount > 0)
+        {
+            Transform objeto = _mano.GetChild(0);
+            objeto.SetParent(transform.parent);
+            if (objeto.TryGetComponent<Rigidbody>(out Rigidbody rb))
+            {
+                rb.AddForce(_camara.transform.forward * _fuerzaLanzamiento, ForceMode.Impulse);
+                rb.AddRelativeTorque(Vector3.right * _fuerzaLanzamiento * 0.1f, ForceMode.Impulse);
+            }
+            if (objeto.TryGetComponent<IObjeto>(out IObjeto iobj))
+            {
+                iobj.Lanzar();
+            }
+        }
+    }
+
+    void UsarCosa(InputAction.CallbackContext context)
+    {
+        if (_mano.childCount > 0)
+        {
+            Transform objeto = _mano.GetChild(0);
+            if (objeto.transform.TryGetComponent<IObjeto>(out IObjeto iobj))
+            {
+                iobj.Usar();
+            }
         }
     }
 }

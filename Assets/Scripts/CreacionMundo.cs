@@ -11,7 +11,7 @@ public class CreacionMundo : MonoBehaviour
     [SerializeField] private GameObject[] _espacios;
     private int _maxAltura = 5;
 
-    private void Awake()
+    private void OnEnable()
     {
         int manzana = 40;
         int tamano = GameManager.Instance.tamanoMapa;

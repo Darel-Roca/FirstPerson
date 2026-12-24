@@ -102,7 +102,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": true
                 },
                 {
-                    ""name"": ""AccionPrimaria"",
+                    ""name"": ""Accion"",
                     ""type"": ""Button"",
                     ""id"": ""a15eefa4-342c-4e06-9a11-389a3e9046b4"",
                     ""expectedControlType"": """",
@@ -111,9 +111,18 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""AccionSecundaria"",
+                    ""name"": ""Lanzar"",
                     ""type"": ""Button"",
                     ""id"": ""80c9f6f1-68ac-4b63-b566-0b353771b9ff"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Interactuar"",
+                    ""type"": ""Button"",
+                    ""id"": ""f27e5d34-799d-4f38-b421-58fa733cb708"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -192,7 +201,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AccionPrimaria"",
+                    ""action"": ""Accion"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -203,7 +212,18 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AccionSecundaria"",
+                    ""action"": ""Lanzar"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e31f8933-c3f4-4ff5-a89a-37ca26944047"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Interactuar"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -226,8 +246,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         // Principal
         m_Principal = asset.FindActionMap("Principal", throwIfNotFound: true);
         m_Principal_Movimiento = m_Principal.FindAction("Movimiento", throwIfNotFound: true);
-        m_Principal_AccionPrimaria = m_Principal.FindAction("AccionPrimaria", throwIfNotFound: true);
-        m_Principal_AccionSecundaria = m_Principal.FindAction("AccionSecundaria", throwIfNotFound: true);
+        m_Principal_Accion = m_Principal.FindAction("Accion", throwIfNotFound: true);
+        m_Principal_Lanzar = m_Principal.FindAction("Lanzar", throwIfNotFound: true);
+        m_Principal_Interactuar = m_Principal.FindAction("Interactuar", throwIfNotFound: true);
         m_Principal_Camara = m_Principal.FindAction("Camara", throwIfNotFound: true);
     }
 
@@ -310,8 +331,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Principal;
     private List<IPrincipalActions> m_PrincipalActionsCallbackInterfaces = new List<IPrincipalActions>();
     private readonly InputAction m_Principal_Movimiento;
-    private readonly InputAction m_Principal_AccionPrimaria;
-    private readonly InputAction m_Principal_AccionSecundaria;
+    private readonly InputAction m_Principal_Accion;
+    private readonly InputAction m_Principal_Lanzar;
+    private readonly InputAction m_Principal_Interactuar;
     private readonly InputAction m_Principal_Camara;
     /// <summary>
     /// Provides access to input actions defined in input action map "Principal".
@@ -329,13 +351,17 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Movimiento => m_Wrapper.m_Principal_Movimiento;
         /// <summary>
-        /// Provides access to the underlying input action "Principal/AccionPrimaria".
+        /// Provides access to the underlying input action "Principal/Accion".
         /// </summary>
-        public InputAction @AccionPrimaria => m_Wrapper.m_Principal_AccionPrimaria;
+        public InputAction @Accion => m_Wrapper.m_Principal_Accion;
         /// <summary>
-        /// Provides access to the underlying input action "Principal/AccionSecundaria".
+        /// Provides access to the underlying input action "Principal/Lanzar".
         /// </summary>
-        public InputAction @AccionSecundaria => m_Wrapper.m_Principal_AccionSecundaria;
+        public InputAction @Lanzar => m_Wrapper.m_Principal_Lanzar;
+        /// <summary>
+        /// Provides access to the underlying input action "Principal/Interactuar".
+        /// </summary>
+        public InputAction @Interactuar => m_Wrapper.m_Principal_Interactuar;
         /// <summary>
         /// Provides access to the underlying input action "Principal/Camara".
         /// </summary>
@@ -369,12 +395,15 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Movimiento.started += instance.OnMovimiento;
             @Movimiento.performed += instance.OnMovimiento;
             @Movimiento.canceled += instance.OnMovimiento;
-            @AccionPrimaria.started += instance.OnAccionPrimaria;
-            @AccionPrimaria.performed += instance.OnAccionPrimaria;
-            @AccionPrimaria.canceled += instance.OnAccionPrimaria;
-            @AccionSecundaria.started += instance.OnAccionSecundaria;
-            @AccionSecundaria.performed += instance.OnAccionSecundaria;
-            @AccionSecundaria.canceled += instance.OnAccionSecundaria;
+            @Accion.started += instance.OnAccion;
+            @Accion.performed += instance.OnAccion;
+            @Accion.canceled += instance.OnAccion;
+            @Lanzar.started += instance.OnLanzar;
+            @Lanzar.performed += instance.OnLanzar;
+            @Lanzar.canceled += instance.OnLanzar;
+            @Interactuar.started += instance.OnInteractuar;
+            @Interactuar.performed += instance.OnInteractuar;
+            @Interactuar.canceled += instance.OnInteractuar;
             @Camara.started += instance.OnCamara;
             @Camara.performed += instance.OnCamara;
             @Camara.canceled += instance.OnCamara;
@@ -392,12 +421,15 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Movimiento.started -= instance.OnMovimiento;
             @Movimiento.performed -= instance.OnMovimiento;
             @Movimiento.canceled -= instance.OnMovimiento;
-            @AccionPrimaria.started -= instance.OnAccionPrimaria;
-            @AccionPrimaria.performed -= instance.OnAccionPrimaria;
-            @AccionPrimaria.canceled -= instance.OnAccionPrimaria;
-            @AccionSecundaria.started -= instance.OnAccionSecundaria;
-            @AccionSecundaria.performed -= instance.OnAccionSecundaria;
-            @AccionSecundaria.canceled -= instance.OnAccionSecundaria;
+            @Accion.started -= instance.OnAccion;
+            @Accion.performed -= instance.OnAccion;
+            @Accion.canceled -= instance.OnAccion;
+            @Lanzar.started -= instance.OnLanzar;
+            @Lanzar.performed -= instance.OnLanzar;
+            @Lanzar.canceled -= instance.OnLanzar;
+            @Interactuar.started -= instance.OnInteractuar;
+            @Interactuar.performed -= instance.OnInteractuar;
+            @Interactuar.canceled -= instance.OnInteractuar;
             @Camara.started -= instance.OnCamara;
             @Camara.performed -= instance.OnCamara;
             @Camara.canceled -= instance.OnCamara;
@@ -449,19 +481,26 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMovimiento(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "AccionPrimaria" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Accion" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnAccionPrimaria(InputAction.CallbackContext context);
+        void OnAccion(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "AccionSecundaria" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Lanzar" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnAccionSecundaria(InputAction.CallbackContext context);
+        void OnLanzar(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Interactuar" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnInteractuar(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Camara" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
