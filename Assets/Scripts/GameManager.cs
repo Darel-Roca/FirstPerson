@@ -5,6 +5,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
     public Jugador jugador;
     public Vector2 sensibilidad = new Vector2(0.5f, 0.25f);
+    public int tamanoMapa = 25;
 
     void Awake()
     {
