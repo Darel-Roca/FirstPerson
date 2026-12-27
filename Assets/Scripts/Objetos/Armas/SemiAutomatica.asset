@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: SemiAutomatica
   m_EditorClassIdentifier: Assembly-CSharp::ArmaSO
   dano: 0.2
+  rango: Infinity
   municion: 15
   cargadores: 5
   recarga: 2
   semiautomatica: 1
-  cadencia: 0.1
+  cadencia: 0.2
   rafaga: 5

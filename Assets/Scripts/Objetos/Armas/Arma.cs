@@ -1,6 +1,8 @@
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.VFX;
 
 [RequireComponent(typeof(Rigidbody))]
 public class Arma : MonoBehaviour, IObjeto
@@ -13,6 +15,9 @@ public class Arma : MonoBehaviour, IObjeto
     private int _cargadores;
     private bool _recargando = false;
     private bool _disparando = false;
+    [SerializeField] private VisualEffect _efecto;
+    [SerializeField] private GameObject _prefabCargador;
+    [SerializeField] private Transform _cargador;
 
     private void OnEnable()
     {
@@ -32,24 +37,15 @@ public class Arma : MonoBehaviour, IObjeto
 
     public void Usar()
     {
-        if (_armaSO.semiautomatica)
-        {
-            if (!_disparando)
-                Rafaga();
-        } else
-        {
+        if (!_disparando && !_recargando)
             if (_municion > 0)
-            {
-                Disparo();
-            } else
-            {
+                if (_armaSO.semiautomatica)
+                    Rafaga();
+                else
+                    Disparo();
+            else
                 if (_cargadores > 0)
-                {
-                    if (!_recargando)
-                        Recargar();
-                }
-            }
-        }
+                    Recargar();
     }
 
     public async Task Rafaga()
@@ -74,11 +70,14 @@ public class Arma : MonoBehaviour, IObjeto
                 enemigo.RecibirDano(_armaSO.dano);
             }
         }
+        _efecto?.Play();
+        Debug.Log(_municion+" balas, "+_cargadores+" cargadores");
     }
 
     public async Task Recargar()
     {
         _recargando = true;
+        Instantiate(_prefabCargador, _cargador.position, _cargador.rotation);
         await Task.Delay((int)(_armaSO.recarga*1000));
         _cargadores--;
         _municion = _armaSO.municion;
