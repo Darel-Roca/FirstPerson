@@ -44,5 +44,9 @@ public class CreacionMundo : MonoBehaviour
             }
         }
         GetComponent<NavMeshSurface>().BuildNavMesh();
+        foreach (var enemigo in GameObject.FindGameObjectsWithTag("Enemigo"))
+        {
+            enemigo.AddComponent<NavMeshAgent>();
+        }
     }
 }

@@ -71,7 +71,6 @@ public class Arma : MonoBehaviour, IObjeto
             }
         }
         _efecto?.Play();
-        Debug.Log(_municion+" balas, "+_cargadores+" cargadores");
     }
 
     public async Task Recargar()
