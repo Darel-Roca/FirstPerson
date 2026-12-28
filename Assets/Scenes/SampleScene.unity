@@ -327,6 +327,7 @@ MonoBehaviour:
   jugador: {fileID: 0}
   sensibilidad: {x: 0.5, y: 0.25}
   tamanoMapa: 10
+  camara: {fileID: 0}
 --- !u!4 &969484341
 Transform:
   m_ObjectHideFlags: 0

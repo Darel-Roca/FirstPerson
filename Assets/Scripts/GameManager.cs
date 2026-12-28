@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -6,6 +7,8 @@ public class GameManager : MonoBehaviour
     public Jugador jugador;
     public Vector2 sensibilidad = new Vector2(0.5f, 0.25f);
     public int tamanoMapa = 25;
+    public Action jugadorMuerto;
+    public Camera camara;
 
     void Awake()
     {
@@ -15,10 +18,11 @@ public class GameManager : MonoBehaviour
             return;
         }
         Instance = this;
+        camara = Camera.main;
     }
 
-    void Update()
+    public void JugadorHaMuerto()
     {
-        
+        jugadorMuerto?.Invoke();
     }
 }

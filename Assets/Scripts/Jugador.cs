@@ -17,6 +17,7 @@ public class Jugador : MonoBehaviour
     [SerializeField] private LayerMask _capaObjeto;
     [SerializeField] private float _rangoMano = 2;
     [SerializeField] private float _fuerzaLanzamiento = 6;
+    [SerializeField] private BarraInterfaz _barraVida;
     void Awake()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -114,8 +115,15 @@ public class Jugador : MonoBehaviour
             objeto.SetParent(transform.parent);
             if (objeto.TryGetComponent<Rigidbody>(out Rigidbody rb))
             {
-                rb.AddForce(_camara.transform.forward * _fuerzaLanzamiento, ForceMode.Impulse);
-                rb.AddRelativeTorque(Vector3.right * _fuerzaLanzamiento * 0.1f, ForceMode.Impulse);
+                if (Physics.Raycast(_camara.position, _camara.forward, out RaycastHit hit))
+                {
+                    rb.AddForce((hit.point - _mano.position).normalized * _fuerzaLanzamiento, ForceMode.Impulse);
+                    rb.AddRelativeTorque(Vector3.right * _fuerzaLanzamiento * 0.1f, ForceMode.Impulse);
+                } else
+                {
+                    rb.AddForce(_camara.transform.forward * _fuerzaLanzamiento, ForceMode.Impulse);
+                    rb.AddRelativeTorque(Vector3.right * _fuerzaLanzamiento * 0.1f, ForceMode.Impulse);
+                }
             }
             if (objeto.TryGetComponent<IObjeto>(out IObjeto iobj))
             {
@@ -134,5 +142,18 @@ public class Jugador : MonoBehaviour
                 iobj.Usar();
             }
         }
+    }
+
+    public void RecibirDano(float dano)
+    {
+        if (!_barraVida.RestarValor(dano))
+        {
+            GameManager.Instance.JugadorHaMuerto();
+        }
+    }
+
+    public void CurarVida(float curacion)
+    {
+        _barraVida.SumarValor(curacion);
     }
 }

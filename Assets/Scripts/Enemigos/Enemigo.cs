@@ -5,11 +5,17 @@ using UnityEngine.AI;
 public class Enemigo : MonoBehaviour
 {
     private float _vida = 3;
+    public float Vida => _vida;
+    [SerializeField] BarraPlano _barraVida;
+
+    private void Awake()
+    {
+        _barraVida._valorMaximo = _vida;
+    }
 
     public void RecibirDano(float dano)
     {
-        _vida -= dano;
-        if (_vida <= 0)
+        if (!_barraVida.RestarValor(dano))
         {
             Morir();
         }

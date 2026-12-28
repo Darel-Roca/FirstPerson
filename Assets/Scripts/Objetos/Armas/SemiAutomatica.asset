@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53f76602e88290a4e82bb01a9f1329d3, type: 3}
   m_Name: SemiAutomatica
   m_EditorClassIdentifier: Assembly-CSharp::ArmaSO
-  dano: 0.2
+  dano: 0.6
   rango: Infinity
   municion: 15
   cargadores: 5
