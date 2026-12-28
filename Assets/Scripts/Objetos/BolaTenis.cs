@@ -24,7 +24,7 @@ public class BolaTenis : MonoBehaviour, IObjeto
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (_rb.linearVelocity.magnitude > 2f)
+        if (_rb.linearVelocity.magnitude > 1)
         {
             if (collision.transform.TryGetComponent<Enemigo>(out Enemigo enemigo))
             {

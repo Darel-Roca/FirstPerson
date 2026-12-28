@@ -33,6 +33,10 @@ public class Arma : MonoBehaviour, IObjeto
 
     public void Recoger()
     {
+        GameManager.Instance.jugador._infoArma.gameObject.SetActive(true);
+        GameManager.Instance.jugador._infoArma.cambiarInfo(_municion, _cargadores);
+        GameManager.Instance.jugador._barraRecarga.gameObject.SetActive(true);
+        GameManager.Instance.jugador._barraRecarga._valorMaximo = _armaSO.recarga;
     }
 
     public void Usar()
@@ -71,20 +75,29 @@ public class Arma : MonoBehaviour, IObjeto
             }
         }
         _efecto?.Play();
+        GameManager.Instance.jugador._infoArma.cambiarInfo(_municion, _cargadores);
     }
 
     public async Task Recargar()
     {
         _recargando = true;
         Instantiate(_prefabCargador, _cargador.position, _cargador.rotation);
-        await Task.Delay((int)(_armaSO.recarga*1000));
+        GameManager.Instance.jugador._barraRecarga.NuevoValor(_armaSO.recarga);
+        while (GameManager.Instance.jugador._barraRecarga.RestarValor(Time.deltaTime))
+        {
+            await Task.Delay((int)(Time.deltaTime*1000));
+        }
         _cargadores--;
         _municion = _armaSO.municion;
+        GameManager.Instance.jugador._infoArma.cambiarInfo(_municion, _cargadores);
         _recargando = false;
     }
 
     public void Lanzar()
     {
+        GameManager.Instance.jugador._infoArma.gameObject.SetActive(false);
+        GameManager.Instance.jugador._barraRecarga.NuevoValor(0);
+        GameManager.Instance.jugador._barraRecarga.gameObject.SetActive(false);
     }
 
     private void OnCollisionEnter(Collision collision)

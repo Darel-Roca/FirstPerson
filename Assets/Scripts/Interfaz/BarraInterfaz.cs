@@ -6,9 +6,9 @@ public class BarraInterfaz : MonoBehaviour
 {
     private RectTransform _rt;
     private float _anchoMaximo;
-    [SerializeField] private float _valorMaximo;
+    public float _valorMaximo = 1;
     private float _valor;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
         _rt = GetComponent<RectTransform>();

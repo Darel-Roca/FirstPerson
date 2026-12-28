@@ -18,6 +18,8 @@ public class Jugador : MonoBehaviour
     [SerializeField] private float _rangoMano = 2;
     [SerializeField] private float _fuerzaLanzamiento = 6;
     [SerializeField] private BarraInterfaz _barraVida;
+    public InfoArma _infoArma;
+    public BarraInterfaz _barraRecarga;
     void Awake()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -44,6 +46,8 @@ public class Jugador : MonoBehaviour
     private void Start()
     {
         GameManager.Instance.jugador = this;
+        _barraRecarga.NuevoValor(0);
+        _barraRecarga.gameObject.SetActive(false);
     }
 
     void Update()
@@ -103,7 +107,12 @@ public class Jugador : MonoBehaviour
             }
         } else
         {
-            _mano.GetChild(0).SetParent(transform.parent);
+            Transform objeto = _mano.GetChild(0);
+            objeto.SetParent(transform.parent);
+            if (objeto.TryGetComponent<IObjeto>(out IObjeto iobj))
+            {
+                iobj.Lanzar();
+            }
         }
     }
 
