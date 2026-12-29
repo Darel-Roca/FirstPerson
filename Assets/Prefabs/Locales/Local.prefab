@@ -125,7 +125,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.5, y: 0.5, z: 0.5}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
@@ -254,7 +254,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.5, y: 0.5, z: 0.5}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
@@ -383,7 +383,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.5, y: 0.5, z: 0.5}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
@@ -661,7 +661,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.5, y: 0.5, z: 0.5}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
@@ -1126,7 +1126,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.5, y: 0.5, z: 0.5}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
@@ -1165,6 +1165,7 @@ Transform:
   - {fileID: 978246724665241072}
   - {fileID: 1663557049269993121}
   - {fileID: 6773799662621386800}
+  - {fileID: 8056315420964514332}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8989016690081640424
@@ -1292,10 +1293,72 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 0.5, y: 0.5, z: 0.5}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
+--- !u!1001 &6336026466696137360
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1164464748863545140}
+    m_Modifications:
+    - target: {fileID: 4045321740018180236, guid: f06ed5249d93f4b43a733447670d68c5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.24256
+      objectReference: {fileID: 0}
+    - target: {fileID: 4045321740018180236, guid: f06ed5249d93f4b43a733447670d68c5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 4045321740018180236, guid: f06ed5249d93f4b43a733447670d68c5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -13.2436
+      objectReference: {fileID: 0}
+    - target: {fileID: 4045321740018180236, guid: f06ed5249d93f4b43a733447670d68c5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4045321740018180236, guid: f06ed5249d93f4b43a733447670d68c5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4045321740018180236, guid: f06ed5249d93f4b43a733447670d68c5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4045321740018180236, guid: f06ed5249d93f4b43a733447670d68c5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4045321740018180236, guid: f06ed5249d93f4b43a733447670d68c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4045321740018180236, guid: f06ed5249d93f4b43a733447670d68c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4045321740018180236, guid: f06ed5249d93f4b43a733447670d68c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8710032352532637957, guid: f06ed5249d93f4b43a733447670d68c5, type: 3}
+      propertyPath: m_Name
+      value: Enemigo
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f06ed5249d93f4b43a733447670d68c5, type: 3}
+--- !u!4 &8056315420964514332 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4045321740018180236, guid: f06ed5249d93f4b43a733447670d68c5, type: 3}
+  m_PrefabInstance: {fileID: 6336026466696137360}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6912418486693653623
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -3,6 +3,11 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+public enum Sitio
+{
+    Calle, Edificio, Tienda, Parque
+}
+
 [RequireComponent(typeof(CharacterController))]
 public class Jugador : MonoBehaviour
 {
@@ -20,6 +25,9 @@ public class Jugador : MonoBehaviour
     [SerializeField] private BarraInterfaz _barraVida;
     public InfoArma _infoArma;
     public BarraInterfaz _barraRecarga;
+    private Sitio _sitio = Sitio.Calle;
+    public Sitio Sitio => _sitio;
+    private String _nombreSitio = "";
     void Awake()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -70,7 +78,7 @@ public class Jugador : MonoBehaviour
     void MoverJugador()
     {
         Vector2 movimiento = _controles.Principal.Movimiento.ReadValue<Vector2>() * _maxVelocidad;
-        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, 1.1f, _capaSuelo))
+        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, 1.1f, _capaSuelo) || _cc.isGrounded)
         {
             _velocidadVertical = Physics.gravity.y * Time.deltaTime * 10;
         } else
@@ -78,6 +86,22 @@ public class Jugador : MonoBehaviour
             _velocidadVertical += Physics.gravity.y * Time.deltaTime;
         }
         _cc.Move((movimiento.x * transform.right + _velocidadVertical * transform.up + movimiento.y * transform.forward) * Time.deltaTime);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.TryGetComponent<TriggerEspacio>(out TriggerEspacio trigger))
+        {
+            CambiarSitio(trigger._sitio, trigger._nombre);
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.TryGetComponent<TriggerEspacio>(out TriggerEspacio trigger))
+        {
+            CambiarSitio(Sitio.Calle, "Random");
+        }
     }
 
     void MantenerObjeto()
@@ -177,5 +201,11 @@ public class Jugador : MonoBehaviour
     public void CurarVida(float curacion)
     {
         _barraVida.SumarValor(curacion);
+    }
+
+    public void CambiarSitio(Sitio sitio, String nombre)
+    {
+        _sitio = sitio;
+        _nombreSitio = nombre;
     }
 }

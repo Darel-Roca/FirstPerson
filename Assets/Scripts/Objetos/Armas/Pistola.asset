@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Pistola
   m_EditorClassIdentifier: Assembly-CSharp::ArmaSO
   dano: 1
+  rango: 1000
   municion: 15
   cargadores: 3
   recarga: 2

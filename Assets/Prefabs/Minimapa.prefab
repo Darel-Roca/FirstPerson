@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7786350218945479290}
   - component: {fileID: 5039032058334876293}
   m_Layer: 0
-  m_Name: MinimapCamera
+  m_Name: CamaraMinimapa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -174,3 +174,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Minimapa
   _velocidad: 4
+  _camara: {fileID: 7786350218945479290}
