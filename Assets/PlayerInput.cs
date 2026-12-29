@@ -120,6 +120,15 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""Pillar"",
+                    ""type"": ""Button"",
+                    ""id"": ""8c253748-6103-4d12-907d-baab7cfdd2b0"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""Interactuar"",
                     ""type"": ""Button"",
                     ""id"": ""f27e5d34-799d-4f38-b421-58fa733cb708"",
@@ -219,7 +228,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""e31f8933-c3f4-4ff5-a89a-37ca26944047"",
-                    ""path"": ""<Keyboard>/e"",
+                    ""path"": ""<Keyboard>/q"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -237,6 +246,17 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""action"": ""Camara"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5f7ae655-0835-42f4-9ea0-b2d7a94a0aeb"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Pillar"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -248,6 +268,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         m_Principal_Movimiento = m_Principal.FindAction("Movimiento", throwIfNotFound: true);
         m_Principal_Accion = m_Principal.FindAction("Accion", throwIfNotFound: true);
         m_Principal_Lanzar = m_Principal.FindAction("Lanzar", throwIfNotFound: true);
+        m_Principal_Pillar = m_Principal.FindAction("Pillar", throwIfNotFound: true);
         m_Principal_Interactuar = m_Principal.FindAction("Interactuar", throwIfNotFound: true);
         m_Principal_Camara = m_Principal.FindAction("Camara", throwIfNotFound: true);
     }
@@ -333,6 +354,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Principal_Movimiento;
     private readonly InputAction m_Principal_Accion;
     private readonly InputAction m_Principal_Lanzar;
+    private readonly InputAction m_Principal_Pillar;
     private readonly InputAction m_Principal_Interactuar;
     private readonly InputAction m_Principal_Camara;
     /// <summary>
@@ -358,6 +380,10 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Principal/Lanzar".
         /// </summary>
         public InputAction @Lanzar => m_Wrapper.m_Principal_Lanzar;
+        /// <summary>
+        /// Provides access to the underlying input action "Principal/Pillar".
+        /// </summary>
+        public InputAction @Pillar => m_Wrapper.m_Principal_Pillar;
         /// <summary>
         /// Provides access to the underlying input action "Principal/Interactuar".
         /// </summary>
@@ -401,6 +427,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Lanzar.started += instance.OnLanzar;
             @Lanzar.performed += instance.OnLanzar;
             @Lanzar.canceled += instance.OnLanzar;
+            @Pillar.started += instance.OnPillar;
+            @Pillar.performed += instance.OnPillar;
+            @Pillar.canceled += instance.OnPillar;
             @Interactuar.started += instance.OnInteractuar;
             @Interactuar.performed += instance.OnInteractuar;
             @Interactuar.canceled += instance.OnInteractuar;
@@ -427,6 +456,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Lanzar.started -= instance.OnLanzar;
             @Lanzar.performed -= instance.OnLanzar;
             @Lanzar.canceled -= instance.OnLanzar;
+            @Pillar.started -= instance.OnPillar;
+            @Pillar.performed -= instance.OnPillar;
+            @Pillar.canceled -= instance.OnPillar;
             @Interactuar.started -= instance.OnInteractuar;
             @Interactuar.performed -= instance.OnInteractuar;
             @Interactuar.canceled -= instance.OnInteractuar;
@@ -494,6 +526,13 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnLanzar(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Pillar" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPillar(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Interactuar" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

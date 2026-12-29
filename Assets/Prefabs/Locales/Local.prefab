@@ -1164,6 +1164,7 @@ Transform:
   - {fileID: 2672148185034074450}
   - {fileID: 978246724665241072}
   - {fileID: 1663557049269993121}
+  - {fileID: 6773799662621386800}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8989016690081640424
@@ -1295,3 +1296,65 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
+--- !u!1001 &6912418486693653623
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1164464748863545140}
+    m_Modifications:
+    - target: {fileID: 138636433706615879, guid: 4ca835c5401cdd6459fc061e3999681e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 138636433706615879, guid: 4ca835c5401cdd6459fc061e3999681e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 138636433706615879, guid: 4ca835c5401cdd6459fc061e3999681e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 138636433706615879, guid: 4ca835c5401cdd6459fc061e3999681e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 138636433706615879, guid: 4ca835c5401cdd6459fc061e3999681e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 138636433706615879, guid: 4ca835c5401cdd6459fc061e3999681e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 138636433706615879, guid: 4ca835c5401cdd6459fc061e3999681e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 138636433706615879, guid: 4ca835c5401cdd6459fc061e3999681e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 138636433706615879, guid: 4ca835c5401cdd6459fc061e3999681e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 138636433706615879, guid: 4ca835c5401cdd6459fc061e3999681e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6041794537186350787, guid: 4ca835c5401cdd6459fc061e3999681e, type: 3}
+      propertyPath: m_Name
+      value: Puerta
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4ca835c5401cdd6459fc061e3999681e, type: 3}
+--- !u!4 &6773799662621386800 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 138636433706615879, guid: 4ca835c5401cdd6459fc061e3999681e, type: 3}
+  m_PrefabInstance: {fileID: 6912418486693653623}
+  m_PrefabAsset: {fileID: 0}

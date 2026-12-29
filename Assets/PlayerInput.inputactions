@@ -34,6 +34,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Pillar",
+                    "type": "Button",
+                    "id": "8c253748-6103-4d12-907d-baab7cfdd2b0",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Interactuar",
                     "type": "Button",
                     "id": "f27e5d34-799d-4f38-b421-58fa733cb708",
@@ -133,7 +142,7 @@
                 {
                     "name": "",
                     "id": "e31f8933-c3f4-4ff5-a89a-37ca26944047",
-                    "path": "<Keyboard>/e",
+                    "path": "<Keyboard>/q",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -149,6 +158,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Camara",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5f7ae655-0835-42f4-9ea0-b2d7a94a0aeb",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pillar",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

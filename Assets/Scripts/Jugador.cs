@@ -14,7 +14,7 @@ public class Jugador : MonoBehaviour
     private float _anguloVertical = 0;
     [SerializeField] private LayerMask _capaSuelo;
     [SerializeField] private Transform _mano;
-    [SerializeField] private LayerMask _capaObjeto;
+    [SerializeField] private LayerMask _capaCosas;
     [SerializeField] private float _rangoMano = 2;
     [SerializeField] private float _fuerzaLanzamiento = 6;
     [SerializeField] private BarraInterfaz _barraVida;
@@ -30,17 +30,19 @@ public class Jugador : MonoBehaviour
     private void OnEnable()
     {
         _controles.Principal.Enable();
-        _controles.Principal.Interactuar.performed += PillarCosa;
+        _controles.Principal.Pillar.performed += PillarCosa;
         _controles.Principal.Lanzar.performed += LanzarCosa;
         _controles.Principal.Accion.performed += UsarCosa;
+        _controles.Principal.Interactuar.performed += Interactuar;
     }
 
     private void OnDisable()
     {
         _controles.Principal.Disable();
-        _controles.Principal.Interactuar.performed -= PillarCosa;
+        _controles.Principal.Pillar.performed -= PillarCosa;
         _controles.Principal.Lanzar.performed -= LanzarCosa;
         _controles.Principal.Accion.performed -= UsarCosa;
+        _controles.Principal.Interactuar.performed -= Interactuar;
     }
 
     private void Start()
@@ -97,11 +99,11 @@ public class Jugador : MonoBehaviour
     {
         if (_mano.childCount == 0)
         {
-            if (Physics.Raycast(_camara.position, _camara.forward, out RaycastHit hit, _rangoMano, _capaObjeto))
+            if (Physics.Raycast(_camara.position, _camara.forward, out RaycastHit hit, _rangoMano, _capaCosas))
             {
-                hit.rigidbody.transform.SetParent(_mano);
                 if (hit.transform.TryGetComponent<IObjeto>(out IObjeto iobj))
                 {
+                    hit.rigidbody.transform.SetParent(_mano);
                     iobj.Recoger();
                 }
             }
@@ -126,7 +128,7 @@ public class Jugador : MonoBehaviour
             {
                 if (Physics.Raycast(_camara.position, _camara.forward, out RaycastHit hit))
                 {
-                    rb.AddForce((hit.point - _mano.position).normalized * _fuerzaLanzamiento, ForceMode.Impulse);
+                    rb.AddForce(((hit.point+_camara.forward*3) - _mano.position).normalized * _fuerzaLanzamiento, ForceMode.Impulse);
                     rb.AddRelativeTorque(Vector3.right * _fuerzaLanzamiento * 0.1f, ForceMode.Impulse);
                 } else
                 {
@@ -149,6 +151,17 @@ public class Jugador : MonoBehaviour
             if (objeto.transform.TryGetComponent<IObjeto>(out IObjeto iobj))
             {
                 iobj.Usar();
+            }
+        }
+    }
+
+    void Interactuar(InputAction.CallbackContext context)
+    {
+        if (Physics.Raycast(_camara.position, _camara.forward, out RaycastHit hit, _rangoMano, _capaCosas))
+        {
+            if (hit.transform.TryGetComponent<IInteractuable>(out IInteractuable iint))
+            {
+                iint.Interactuar();
             }
         }
     }
