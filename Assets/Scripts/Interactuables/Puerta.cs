@@ -7,17 +7,20 @@ public class Puerta : MonoBehaviour, IInteractuable
     [SerializeField] private Transform _eje;
     [SerializeField] private float _velocidad = 180;
     private bool _moviendose = false;
-    public void Interactuar()
+    public void Interactuar(bool jugador)
     {
         if (!_moviendose)
         {
-            _abierto = !_abierto;
+            if (jugador)
+                _abierto = !_abierto;
+            else
+                _abierto = true;
+            _moviendose = true;
             MoverPuerta();
         }
     }
     private async Task MoverPuerta()
     {
-        _moviendose = true;
         float rotacion;
         if (_abierto)
         {

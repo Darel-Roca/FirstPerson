@@ -20,7 +20,8 @@ public class Jugador : MonoBehaviour
     [SerializeField] private LayerMask _capaSuelo;
     [SerializeField] private Transform _mano;
     [SerializeField] private LayerMask _capaCosas;
-    [SerializeField] private float _rangoMano = 2;
+    [SerializeField] private float _rangoMano = 2.5f;
+    [SerializeField] private float _danoPuno = 0.5f;
     [SerializeField] private float _fuerzaLanzamiento = 6;
     [SerializeField] private BarraInterfaz _barraVida;
     public InfoArma _infoArma;
@@ -58,6 +59,7 @@ public class Jugador : MonoBehaviour
         GameManager.Instance.jugador = this;
         _barraRecarga.NuevoValor(0);
         _barraRecarga.gameObject.SetActive(false);
+        _infoArma.gameObject.SetActive(false);
     }
 
     void Update()
@@ -93,6 +95,10 @@ public class Jugador : MonoBehaviour
         if (other.TryGetComponent<TriggerEspacio>(out TriggerEspacio trigger))
         {
             CambiarSitio(trigger._sitio, trigger._nombre);
+        }
+        if (other.TryGetComponent<Enemigo>(out Enemigo enemigo))
+        {
+            RecibirDano(enemigo.Dano);
         }
     }
 
@@ -176,6 +182,15 @@ public class Jugador : MonoBehaviour
             {
                 iobj.Usar();
             }
+        } else
+        {
+            if (Physics.Raycast(_camara.transform.position, _camara.transform.forward, out RaycastHit hit, _rangoMano, LayerMask.GetMask("Mapa", "Enemigo")))
+            {
+                if (hit.transform.TryGetComponent<Enemigo>(out Enemigo enemigo))
+                {
+                    enemigo.RecibirDano(_danoPuno);
+                }
+            }
         }
     }
 
@@ -185,7 +200,7 @@ public class Jugador : MonoBehaviour
         {
             if (hit.transform.TryGetComponent<IInteractuable>(out IInteractuable iint))
             {
-                iint.Interactuar();
+                iint.Interactuar(true);
             }
         }
     }

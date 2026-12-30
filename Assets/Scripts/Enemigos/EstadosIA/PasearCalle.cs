@@ -4,18 +4,24 @@ using UnityEngine.AI;
 public class PasearCalle : IEstado
 {
     private Vector3 _destino = Vector3.zero;
-    public void OnStart()
-    {
-        NuevoDestino();
-    }
+    private float _espera = 5;
 
-    public void OnUpdate(NavMeshAgent enemigo)
+    public void OnUpdate(Enemigo enemigo)
     {
-        if (enemigo.remainingDistance < 1)
+        _espera += Time.deltaTime;
+        if (enemigo.Agente.remainingDistance == 0 && _espera > 5)
         {
             NuevoDestino();
+            enemigo.Agente.destination = _destino;
+            _espera = 0;
         }
-        enemigo.destination = _destino;
+        if (Physics.Raycast(enemigo.transform.position, (GameManager.Instance.jugador.transform.position-enemigo.transform.position).normalized, out RaycastHit hit, 20, LayerMask.GetMask("Jugador", "Mapa")))
+        {
+            if (hit.transform.GetComponentInParent<Jugador>())
+            {
+                enemigo.NuevoEstado(new PerseguirJugador());
+            }
+        }
     }
     private void NuevoDestino()
     {
@@ -24,6 +30,8 @@ public class PasearCalle : IEstado
         // Lo cambia a unidades del juego
         _destino *= 40;
         // Elige una de las esquinas del edificio
-        _destino += new Vector3((Random.Range(0,1)*30)-15, 0, (Random.Range(0, 1) * 30) - 15);
+        _destino += new Vector3((Random.Range(0,1)*25)-12.5f, 0, (Random.Range(0, 1) * 25) - 12.5f);
+        // La mueve un poco
+        _destino += new Vector3(Random.Range(-1.5f, 1.5f), 0, Random.Range(-1.5f, 1.5f));
     }
 }
